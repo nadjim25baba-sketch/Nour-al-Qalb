@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nour Al-Qalb — Lumière du Cœur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            arabic: ['Amiri', 'serif'],
+          },
+          colors: {
+            emeraldDeep: '#064e3b',
+            emeraldRich: '#047857',
+            goldSoft: '#d4af37',
+            creamLight: '#faf7f0',
+            darkCanvas: '#071310',
+            darkCard: '#0c1d18',
+          },
+          boxShadow: {
+            serene: '0 10px 35px -10px rgba(6, 78, 59, 0.25)',
+            goldGlow: '0 0 24px rgba(212, 175, 55, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.05;
+    }
+
+    /* Motifs géométriques discrets d'inspiration islamique */
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .tasbih-btn:active {
+      transform: scale(0.965);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    .animate-pulse-soft {
+      animation: pulseSoft 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-creamLight text-stone-800 dark:bg-darkCanvas dark:text-stone-100 islamic-pattern selection:bg-emerald-700 selection:text-amber-200">
+
+  <!-- Conteneur principal -->
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- En-tête apaisant -->
+    <header class="sticky top-0 z-30 border-b border-emerald-900/15 dark:border-emerald-500/20 bg-creamLight/90 dark:bg-darkCanvas/90 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Étoile / Croissant géométrique en SVG -->
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-950 dark:from-emerald-700 dark:to-emerald-950 border border-amber-400/40 flex items-center justify-center shadow-goldGlow shrink-0">
+            <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              <path d="M19 3v4" stroke-linecap="round" />
+              <path d="M21 5h-4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2">
+              <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-emerald-950 dark:text-amber-100">
+                Nour Al-Qalb
+              </h1>
+              <span class="hidden sm:inline-block text-xs font-medium text-amber-700 dark:text-amber-300/90">
+                Lumière du Cœur
+              </span>
+            </div>
+            <p id="header-subtitle" class="text-xs text-stone-600 dark:text-stone-400">
+              Beni Messous, Alger • Chargement de la date...
+            </p>
+          </div>
+        </div>
+
+        <!-- Actions rapides : Thème & Navigation -->
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Basculer entre thème clair et sombre"
+            class="p-2.5 rounded-xl border border-emerald-900/15 dark:border-emerald-500/25 bg-white/80 dark:bg-darkCard hover:border-amber-500/60 text-emerald-900 dark:text-amber-300 transition cursor-pointer"
+          >
+            <!-- Icône Soleil (affichée en mode sombre) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+            </svg>
+            <!-- Icône Lune (affichée en mode clair) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre de navigation par onglets (mobile + bureau) -->
+      <nav aria-label="Sections principales" class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-1.5 overflow-x-auto pb-2.5 pt-0.5 no-scrollbar">
+        <button data-nav="prayer" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition whitespace-nowrap cursor-pointer">
+          Horaires de Prière
+        </button>
+        <button data-nav="tasbih" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition whitespace-nowrap cursor-pointer">
+          Tasbih Numérique
+        </button>
+        <button data-nav="adhkar" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition whitespace-nowrap cursor-pointer">
+          Invocations (Adhkar)
+        </button>
+        <button data-nav="verses" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition whitespace-nowrap cursor-pointer">
+          Versets & Rappels
+        </button>
+      </nav>
+    </header>
+
+    <!-- Bannière de rappel coranique apaisant en haut -->
+    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5">
+      <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 text-amber-50 px-5 py-4 shadow-serene flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <p class="arabic-text text-xl sm:text-2xl text-amber-200 font-bold">
+            أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ
+          </p>
+          <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
+            « N’est-ce point par l’évocation d’Allah que se tranquillisent les cœurs ? » — Sourate Ar-Ra‘d (13:28)
+          </p>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-center shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-400/15 text-amber-200 border border-amber-300/30">
+            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse-soft"></span>
+            Sérénité & Présence
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Corps principal -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-8">
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1 : HORAIRES DE PRIÈRE & COMPTE À REBOURS          -->
+      <!-- ========================================================= -->
+      <section id="section-prayer" data-section="prayer" class="space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Carte Compte à rebours vers la prochaine prière -->
+          <div class="lg:col-span-7 rounded-3xl border border-emerald-900/15 dark:border-emerald-500/25 bg-white dark:bg-darkCard p-6 shadow-serene flex flex-col justify-between">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="text-xs uppercase tracking-wider font-semibold text-emerald-700 dark:text-emerald-400">
+                  Prochaine prière
+                </span>
+                <h2 id="next-prayer-name" class="font-display text-2xl sm:text-3xl font-bold text-emerald-950 dark:text-amber-100 mt-1">
+                  —
+                </h2>
+                <p id="next-prayer-time-label" class="text-sm text-stone-600 dark:text-stone-400 mt-0.5">
+                  Préparation des horaires...
+                </p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-stone-500 dark:text-stone-400 block">Heure locale</span>
+                <span id="live-clock" class="font-display text-lg sm:text-xl font-semibold text-emerald-800 dark:text-amber-300 tabular-nums">
+                  --:--:--
+                </span>
+              </div>
+            </div>
+
+            <!-- Grand affichage du compte à rebours -->
+            <div class="my-6 rounded-2xl bg-creamLight dark:bg-darkCanvas/80 border border-amber-500/25 p-5 text-center">
+              <p class="text-xs font-medium uppercase tracking-widest text-stone-500 dark:text-stone-400 mb-2">
+                Temps restant avant l’appel
+              </p>
+              <div id="prayer-countdown" class="font-display text-3xl sm:text-5xl font-bold tracking-wider text-emerald-900 dark:text-amber-300 tabular-nums">
+                00h 00m 00s
+              </div>
+              <p id="location-summary" class="text-xs text-stone-600 dark:text-stone-400 mt-2.5">
+                Beni Messous, Alger (36.77° N, 3.00° E) • Méthode MWL
+              </p>
+            </div>
+
+            <!-- Liste des 5 prières quotidiennes -->
+            <div id="prayer-times-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <!-- Rempli dynamiquement par JS -->
+            </div>
+          </div>
+
+          <!-- Carte Réglage de la ville / coordonnées & méthode -->
+          <div class="lg:col-span-5 rounded-3xl border border-emerald-900/15 dark:border-emerald-500/25 bg-white dark:bg-darkCard p-6 shadow-serene flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-lg font-bold text-emerald-950 dark:text-amber-100 flex items-center gap-2">
+                <span class="w-2 h-5 rounded-full bg-amber-500 inline-block"></span>
+                Lieu & Calcul des Horaires
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-1">
+                Choisissez une ville prédéfinie ou saisissez vos coordonnées et votre méthode de calcul.
+              </p>
+
+              <!-- Villes rapides -->
+              <div class="mt-4">
+                <label class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-2">
+                  Sélection rapide
+                </label>
+                <div class="flex flex-wrap gap-1.5" id="preset-cities">
+                  <!-- Boutons de villes injectés par JS -->
+                </div>
+              </div>
+
+              <!-- Formulaire personnalisé -->
+              <form id="location-form" class="mt-4 space-y-3">
+                <div>
+                  <label for="city-input" class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">
+                    Nom de la ville
+                  </label>
+                  <input
+                    id="city-input"
+                    type="text"
+                    required
+                    placeholder="Ex: Beni Messous, Alger"
+                    class="w-full rounded-xl border border-stone-300 dark:border-emerald-700/40 bg-creamLight dark:bg-darkCanvas px-3.5 py-2 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-emerald-600/50"
+                  />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="lat-input" class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">
+                      Latitude (°)
+                    </label>
+                    <input
+                      id="lat-input"
+                      type="number"
+                      step="0.0001"
+                      min="-90"
+                      max="90"
+                      required
+                      class="w-full rounded-xl border border-stone-300 dark:border-emerald-700/40 bg-creamLight dark:bg-darkCanvas px-3 py-2 text-sm text-stone-900 dark:text-stone-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-600/50"
+                    />
+                  </div>
+                  <div>
+                    <label for="lng-input" class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">
+                      Longitude (°)
+                    </label>
+                    <input
+                      id="lng-input"
+                      type="number"
+                      step="0.0001"
+                      min="-180"
+                      max="180"
+                      required
+                      class="w-full rounded-xl border border-stone-300 dark:border-emerald-700/40 bg-creamLight dark:bg-darkCanvas px-3 py-2 text-sm text-stone-900 dark:text-stone-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-600/50"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="method-select" class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">
+                      Méthode de calcul
+                    </label>
+                    <select
+                      id="method-select"
+                      class="w-full rounded-xl border border-stone-300 dark:border-emerald-700/40 bg-creamLight dark:bg-darkCanvas px-3 py-2 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-emerald-600/50"
+                    >
+                      <option value="MWL">Ligue Islamique Mondiale (18° / 17°)</option>
+                      <option value="Egypt">Autorité Égyptienne (19.5° / 17.5°)</option>
+                      <option value="ISNA">Amérique du Nord - ISNA (15° / 15°)</option>
+                      <option value="UmmAlQura">Umm al-Qura, La Mecque</option>
+                      <option value="Karachi">Université de Karachi (18° / 18°)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="asr-select" class="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">
+                      Juridiction Asr
+                    </label>
+                    <select
+                      id="asr-select"
+                      class="w-full rounded-xl border border-stone-300 dark:border-emerald-700/40 bg-creamLight dark:bg-darkCanvas px-3 py-2 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-emerald-600/50"
+                    >
+                      <option value="standard">Standard (Chafi‘i, Maliki, Hanbali)</option>
+                      <option value="hanafi">Hanafi (Ombre double)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="pt-1 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    id="geolocate-btn"
+                    class="px-3 py-2 rounded-xl text-xs font-medium border border-emerald-700/30 dark:border-emerald-500/30 text-emerald-900 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition cursor-pointer"
+                  >
+                    Ma position actuelle
+                  </button>
+                  <button
+                    type="submit"
+                    class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-amber-50 shadow transition cursor-pointer"
+                  >
+                    Mettre à jour les horaires
+                  </button>
+                </div>
+              </form>
+            </div>
+            <p id="location-feedback" class="text-xs text-emerald-700 dark:text-emerald-400 mt-3 min-h-[1rem]"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2 : TASBIH NUMÉRIQUE INTERACTIF                   -->
+      <!-- ========================================================= -->
+      <section id="section-tasbih" data-section="tasbih" class="rounded-3xl border border-emerald-900/15 dark:border-emerald-500/25 bg-white dark:bg-darkCard p-6 sm:p-8 shadow-serene">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-stone-200/80 dark:border-emerald-800/30">
+          <div>
+            <span class="text-xs uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-300">
+              Évocation continue
+            </span>
+            <h2 class="font-display text-2xl font-bold text-emerald-950 dark:text-amber-100 mt-0.5">
+              Tasbih Numérique
+            </h2>
+            <p class="text-sm text-stone-600 dark:text-stone-400 mt-0.5">
+              Appuyez sur le bouton central pour compter votre dhikr avec douceur.
+            </p>
+          </div>
+
+          <!-- Options sonores & visuelles -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="sound-toggle-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-medium border border-stone-300 dark:border-emerald-700/40 bg-creamLight dark:bg-darkCanvas text-stone-800 dark:text-stone-200 hover:border-amber-500/60 transition cursor-pointer"
+            >
+              Son doux : <span id="sound-status-label" class="font-semibold text-emerald-700 dark:text-amber-300">Activé</span>
+            </button>
+            <button
+              id="reset-tasbih-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs font-medium border border-rose-300/70 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-950/60 transition cursor-pointer"
+            >
+              Réinitialiser le compteur
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6 items-center">
+          <!-- Sélecteur de Dhikr & Cible -->
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2.5">
+                Formule de Dhikr
+              </label>
+              <div id="dhikr-presets" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Boutons dhikr injectés par JS -->
+              </div>
+            </div>
+
+            <!-- Dhikr personnalisé -->
+            <div class="p-3.5 rounded-2xl bg-creamLight dark:bg-darkCanvas/70 border border-stone-200/80 dark:border-emerald-800/30 space-y-2.5">
+              <label for="custom-dhikr-input" class="block text-xs font-medium text-stone-700 dark:text-stone-300">
+                Dhikr personnalisé
+              </label>
+              <div class="flex gap-2">
+                <input
+                  id="custom-dhikr-input"
+                  type="text"
+                  placeholder="Ex: La ilaha illa Anta Subhanaka..."
+                  class="flex-1 rounded-xl border border-stone-300 dark:border-emerald-700/40 bg-white dark:bg-darkCard px-3 py-2 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-emerald-600/50"
+                />
+                <button
+                  id="apply-custom-dhikr-btn"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-800 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-amber-50 transition cursor-pointer shrink-0"
+                >
+                  Choisir
+                </button>
+              </div>
+            </div>
+
+            <!-- Cible réglable -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">
+                Objectif de la série
+              </label>
+              <div class="flex flex-wrap gap-2" id="target-options">
+                <button type="button" data-target="33" class="target-btn px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">33</button>
+                <button type="button" data-target="99" class="target-btn px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">99</button>
+                <button type="button" data-target="100" class="target-btn px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">100</button>
+                <button type="button" data-target="0" class="target-btn px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer">Infini (∞)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bouton tactile central + progression + historique du jour -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-emerald-950 to-emerald-900 text-amber-50 p-6 border border-amber-400/30 shadow-serene text-center">
+              <p id="active-dhikr-arabic" class="arabic-text text-3xl text-amber-200 font-bold mb-1">
+                سُبْحَانَ اللَّهِ
+              </p>
+              <p id="active-dhikr-translit" class="text-sm font-medium text-emerald-100">
+                SubhanAllah
+              </p>
+              <p id="active-dhikr-translation" class="text-xs text-emerald-200/80 mb-5">
+                Gloire et pureté à Allah
+              </p>
+
+              <!-- Grand bouton circulaire tactile -->
+              <button
+                id="tasbih-increment-btn"
+                type="button"
+                aria-label="Incrémenter le Tasbih"
+                class="tasbih-btn mx-auto w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-emerald-700 via-emerald-800 to-emerald-950 hover:from-emerald-600 hover:to-emerald-900 border-4 border-amber-400/50 shadow-goldGlow flex flex-col items-center justify-center transition cursor-pointer select-none"
+              >
+                <span id="tasbih-count" class="font-display text-5xl sm:text-6xl font-bold text-amber-200 tabular-nums">
+                  0
+                </span>
+                <span id="tasbih-target-badge" class="mt-1.5 text-xs font-medium text-emerald-100/90 px-2.5 py-0.5 rounded-full bg-black/25">
+                  Objectif : 33
+                </span>
+              </button>
+
+              <!-- Barre de progression -->
+              <div class="mt-5">
+                <div class="flex justify-between text-xs text-emerald-100/85 mb-1.5 tabular-nums">
+                  <span id="tasbih-cycle-label">Série en cours : 1</span>
+                  <span id="tasbih-progress-text">0 / 33</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-black/30 overflow-hidden">
+                  <div id="tasbih-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-300 to-amber-500 transition-all duration-200" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <p id="tasbih-feedback" class="text-xs text-amber-200 mt-3 min-h-[1rem] font-medium">
+                Qu’Allah accepte votre dhikr
+              </p>
+            </div>
+
+            <!-- Historique du jour -->
+            <div class="w-full max-w-sm mt-4 rounded-2xl border border-stone-200/80 dark:border-emerald-800/30 bg-creamLight dark:bg-darkCanvas/70 p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+                  Historique du jour
+                </h4>
+                <span id="tasbih-total-today" class="text-xs font-semibold text-emerald-800 dark:text-amber-300 tabular-nums">
+                  Total : 0
+                </span>
+              </div>
+              <ul id="tasbih-history-list" class="space-y-1.5 text-xs text-stone-700 dark:text-stone-300 max-h-36 overflow-y-auto">
+                <li class="text-stone-500 dark:text-stone-400 italic">Aucune évocation enregistrée aujourd’hui.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3 : INVOCATIONS (ADHKAR) QUOTIDIENNES             -->
+      <!-- ========================================================= -->
+      <section id="section-adhkar" data-section="adhkar" class="rounded-3xl border border-emerald-900/15 dark:border-emerald-500/25 bg-white dark:bg-darkCard p-6 sm:p-8 shadow-serene space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="text-xs uppercase tracking-wider font-semibold text-emerald-700 dark:text-emerald-400">
+              Citadelle du croyant
+            </span>
+            <h2 class="font-display text-2xl font-bold text-emerald-950 dark:text-amber-100 mt-0.5">
+              Invocations (Adhkar) Quotidiennes
+            </h2>
+            <p class="text-sm text-stone-600 dark:text-stone-400 mt-0.5">
+              Texte arabe, translittération et traduction française avec compteur de récitations.
+            </p>
+          </div>
+          <button
+            id="reset-adhkar-btn"
+            type="button"
+            class="self-start sm:self-auto px-3.5 py-2 rounded-xl text-xs font-medium border border-stone-300 dark:border-emerald-700/40 text-stone-700 dark:text-stone-300 hover:border-amber-500/60 transition cursor-pointer"
+          >
+            Réinitialiser les coches du jour
+          </button>
+        </div>
+
+        <!-- Onglets de catégories d'Adhkar -->
+        <div id="adhkar-tabs" class="flex flex-wrap gap-2 border-b border-stone-200/80 dark:border-emerald-800/30 pb-4">
+          <!-- Injecté par JS -->
+        </div>
+
+        <!-- Liste des invocations -->
+        <div id="adhkar-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Injecté par JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 4 : VERSETS & RAPPELS APAISANTS                     -->
+      <!-- ========================================================= -->
+      <section id="section-verses" data-section="verses" class="rounded-3xl border border-emerald-900/15 dark:border-emerald-500/25 bg-white dark:bg-darkCard p-6 sm:p-8 shadow-serene">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+          <div>
+            <span class="text-xs uppercase tracking-wider font-semibold text-amber-700 dark:text-amber-300">
+              Méditation & Paix intérieure
+            </span>
+            <h2 class="font-display text-2xl font-bold text-emerald-950 dark:text-amber-100 mt-0.5">
+              Versets & Rappels Apaisants
+            </h2>
+          </div>
+          <span id="verse-counter" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-900/10 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-300 self-start sm:self-auto tabular-nums">
+            Rappel 1 / 6
+          </span>
+        </div>
+
+        <!-- Carte du verset / rappel actif -->
+        <div class="rounded-2xl border border-amber-500/25 bg-creamLight dark:bg-darkCanvas/80 p-6 sm:p-8 space-y-4">
+          <p id="verse-arabic" class="arabic-text text-2xl sm:text-3xl text-emerald-950 dark:text-amber-200 font-bold text-center">
+            —
+          </p>
+          <blockquote id="verse-translation" class="text-base sm:text-lg text-stone-800 dark:text-stone-100 font-medium text-center max-w-3xl mx-auto leading-relaxed">
+            —
+          </blockquote>
+          <p id="verse-source" class="text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300/90 text-center">
+            —
+          </p>
+          <p id="verse-reflection" class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 text-center max-w-2xl mx-auto pt-2 border-t border-stone-200/80 dark:border-emerald-800/30">
+            —
+          </p>
+
+          <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+            <button
+              id="copy-verse-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-800/30 dark:border-emerald-500/35 bg-white dark:bg-darkCard text-emerald-950 dark:text-amber-100 hover:border-amber-500 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-amber-600 dark:text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copy-verse-label">Copier le rappel</span>
+            </button>
+
+            <button
+              id="next-verse-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-amber-50 shadow transition cursor-pointer"
+            >
+              <span>Rappel suivant</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pied de page sobre -->
+    <footer class="border-t border-emerald-900/15 dark:border-emerald-500/20 bg-creamLight/80 dark:bg-darkCanvas/80 py-6 mt-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+        <p>Nour Al-Qalb (Lumière du Cœur) — Espace de sérénité, de prière et d’évocation.</p>
+        <p>Calcul astronomique des prières • Sauvegarde locale automatique</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * NOUR AL-QALB — Application Web Islamique Complète (Français)
+     * Architecture modulaire :
+     *  1. Utilitaires de date, stockage local (localStorage) & audio doux (Web Audio)
+     *  2. Calcul astronomique des 5 prières quotidiennes & compte à rebours
+     *  3. Tasbih numérique interactif avec objectifs, cycles et historique du jour
+     *  4. Invocations (Adhkar) catégorisées avec suivi de répétition
+     *  5. Versets coraniques & rappels apaisants avec copie et navigation
+     * =========================================================================
+     */
+
+    (function () {
+      "use strict";
+
+      // -------------------------
+      // 1. CONSTANTES & DONNÉES
+      // -------------------------
+      const STORAGE_KEYS = {
+        THEME: "nour_al_qalb_theme_v1",
+        LOCATION: "nour_al_qalb_location_v1",
+        TASBIH: "nour_al_qalb_tasbih_v1",
+        ADHKAR: "nour_al_qalb_adhkar_v1",
+        VERSE_IDX: "nour_al_qalb_verse_idx_v1",
+      };
+
+      const PRESET_CITIES = [
+        { name: "Beni Messous, Alger", lat: 36.7717, lng: 3.0056, method: "MWL", asr: "standard" },
+        { name: "Alger", lat: 36.7538, lng: 3.0588, method: "MWL", asr: "standard" },
+        { name: "Oran", lat: 35.6971, lng: -0.6308, method: "MWL", asr: "standard" },
+        { name: "Paris", lat: 48.8566, lng: 2.3522, method: "MWL", asr: "standard" },
+        { name: "La Mecque", lat: 21.4225, lng: 39.8262, method: "UmmAlQura", asr: "standard" },
+        { name: "Le Caire", lat: 30.0444, lng: 31.2357, method: "Egypt", asr: "standard" },
+      ];
+
+      const CALCULATION_METHODS = {
+        MWL: { label: "Ligue Islamique Mondiale (18° / 17°)", fajrAngle: 18, ishaAngle: 17 },
+        Egypt: { label: "Autorité Égyptienne (19.5° / 17.5°)", fajrAngle: 19.5, ishaAngle: 17.5 },
+        ISNA: { label: "Amérique du Nord - ISNA (15° / 15°)", fajrAngle: 15, ishaAngle: 15 },
+        UmmAlQura: { label: "Umm al-Qura, La Mecque", fajrAngle: 18.5, ishaInterval: 90 },
+        Karachi: { label: "Université de Karachi (18° / 18°)", fajrAngle: 18, ishaAngle: 18 },
+      };
+
+      const PRAYER_NAMES_FR = {
+        Fajr: "Fajr",
+        Dhuhr: "Dhuhr",
+        Asr: "Asr",
+        Maghrib: "Maghrib",
+        Isha: "Isha",
+      };
+
+      const DHIKR_PRESETS = [
+        {
+          id: "subhanallah",
+          arabic: "سُبْحَانَ اللَّهِ",
+          translit: "SubhanAllah",
+          translation: "Gloire et pureté à Allah",
+        },
+        {
+          id: "alhamdulillah",
+          arabic: "الْحَمْدُ لِلَّهِ",
+          translit: "Alhamdulillah",
+          translation: "Louange à Allah",
+        },
+        {
+          id: "allahuakbar",
+          arabic: "اللَّهُ أَكْبَرُ",
+          translit: "Allahu Akbar",
+          translation: "Allah est le Plus Grand",
+        },
+        {
+          id: "astaghfirullah",
+          arabic: "أَسْتَغْفِرُ اللَّهَ",
+          translit: "Astaghfirullah",
+          translation: "J’implore le pardon d’Allah",
+        },
+      ];
+
+      const ADHKAR_CATEGORIES = [
+        { id: "matin", label: "Matin" },
+        { id: "soir", label: "Soir" },
+        { id: "apres_priere", label: "Après la prière" },
+        { id: "sommeil", label: "Avant de dormir" },
+      ];
+
+      const ADHKAR_DATA = [
+        {
+          id: "m1",
+          category: "matin",
+          title: "Invocation du matin — Royauté d’Allah",
+          arabic: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+          translit: "Asbahna wa asbahal-mulku lillah, walhamdulillah, la ilaha illallahu wahdahu la sharika lah.",
+          translation: "Nous voici au matin et la royauté appartient à Allah. Louange à Allah. Nulle divinité n’est digne d’adoration si ce n’est Allah, Seul, sans associé.",
+          recommendedCount: 1,
+        },
+        {
+          id: "m2",
+          category: "matin",
+          title: "Satisfaction envers Allah",
+          arabic: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+          translit: "Raditu billahi rabban, wa bil-islami dinan, wa bi-Muhammadin (sallallahu ‘alayhi wa sallam) nabiyyan.",
+          translation: "J’agrée Allah comme Seigneur, l’Islam comme religion et Muhammad ﷺ comme Prophète.",
+          recommendedCount: 3,
+        },
+        {
+          id: "m3",
+          category: "matin",
+          title: "Demande de science utile et de subsistance bénie",
+          arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+          translit: "Allahumma inni as’aluka ‘ilman nafi‘an, wa rizqan tayyiban, wa ‘amalan mutaqabbalan.",
+          translation: "Ô Allah, je Te demande une science utile, une subsistance licite et bonne, ainsi qu’une œuvre acceptée.",
+          recommendedCount: 1,
+        },
+        {
+          id: "s1",
+          category: "soir",
+          title: "Invocation du soir — Sérénité nocturne",
+          arabic: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+          translit: "Amsayna wa amsal-mulku lillah, walhamdulillah, la ilaha illallahu wahdahu la sharika lah.",
+          translation: "Nous voici au soir et la royauté appartient à Allah. Louange à Allah. Nulle divinité n’est digne d’adoration si ce n’est Allah, Seul, sans associé.",
+          recommendedCount: 1,
+        },
+        {
+          id: "s2",
+          category: "soir",
+          title: "Protection par les paroles parfaites d’Allah",
+          arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+          translit: "A‘udhu bi-kalimatillahit-tammati min sharri ma khalaq.",
+          translation: "Je cherche refuge auprès des paroles parfaites d’Allah contre le mal de ce qu’Il a créé.",
+          recommendedCount: 3,
+        },
+        {
+          id: "s3",
+          category: "soir",
+          title: "Demande de préservation",
+          arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+          translit: "Allahumma inni as’alukal-‘afwa wal-‘afiyata fid-dunya wal-akhirah.",
+          translation: "Ô Allah, je Te demande le pardon et la préservation ici-bas et dans l’au-delà.",
+          recommendedCount: 1,
+        },
+        {
+          id: "p1",
+          category: "apres_priere",
+          title: "Istighfar et paix après la prière",
+          arabic: "أَسْتَغْفِرُ اللَّهَ (ثَلَاثًا) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+          translit: "Astaghfirullah (3x). Allahumma antas-salamu wa minkas-salam, tabarakta ya dhal-jalali wal-ikram.",
+          translation: "J’implore le pardon d’Allah (3 fois). Ô Allah, Tu es la Paix et de Toi vient la paix. Béni sois-Tu, Détenteur de la Majesté et de la Générosité.",
+          recommendedCount: 1,
+        },
+        {
+          id: "p2",
+          category: "apres_priere",
+          title: "Aide à l’évocation, au remerciement et à la belle adoration",
+          arabic: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ",
+          translit: "Allahumma a‘inni ‘ala dhikrika, wa shukrika, wa husni ‘ibadatik.",
+          translation: "Ô Allah, aide-moi à T’évoquer, à Te remercier et à parfaire Ton adoration.",
+          recommendedCount: 1,
+        },
+        {
+          id: "n1",
+          category: "sommeil",
+          title: "En Ton nom, ô mon Seigneur, je me couche",
+          arabic: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ",
+          translit: "Bismika rabbi wada‘tu janbi, wa bika arfa‘uh.",
+          translation: "En Ton nom, ô mon Seigneur, je pose mon flanc, et par Toi je le relève.",
+          recommendedCount: 1,
+        },
+        {
+          id: "n2",
+          category: "sommeil",
+          title: "Remise de l’âme à Allah",
+          arabic: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ",
+          translit: "Allahumma aslamtu nafsi ilayk, wa fawwadtu amri ilayk, wa alja’tu dhahri ilayk.",
+          translation: "Ô Allah, je soumets mon âme à Toi, je Te confie mon affaire et j’appuie mon dos vers Toi.",
+          recommendedCount: 1,
+        },
+      ];
+
+      const VERSES_AND_REMINDERS = [
+        {
+          arabic: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+          translation: "« À côté de la difficulté est certes une facilité ! À côté de la difficulté est certes une facilité ! »",
+          source: "Sourate Ash-Sharh (94:5–6)",
+          reflection: "La promesse divine est répétée deux fois : aucune épreuve n’est définitive et la délivrance accompagne déjà le chemin.",
+        },
+        {
+          arabic: "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ",
+          translation: "« Et certes, ton Seigneur t’accordera certes [ce qui te plaira], et alors tu seras satisfait. »",
+          source: "Sourate Ad-Duha (93:5)",
+          reflection: "Un appel à la confiance sereine : la générosité d’Allah dépasse nos attentes et apaise les cœurs patients.",
+        },
+        {
+          arabic: "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ",
+          translation: "« Et quand Mes serviteurs t’interrogent à Mon sujet, alors Je suis tout proche. »",
+          source: "Sourate Al-Baqarah (2:186)",
+          reflection: "Pas d’intermédiaire ni de distance : l’invocation sincère trouve toujours une écoute proche et bienveillante.",
+        },
+        {
+          arabic: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+          translation: "« Allah nous suffit ; Il est notre meilleur Garant. »",
+          source: "Sourate Al-‘Imran (3:173)",
+          reflection: "Déposer ses soucis entre les mains d’Allah allège le fardeau du quotidien et ramène la paix intérieure.",
+        },
+        {
+          arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          translation: "« Seigneur ! Accorde-nous belle part ici-bas, et belle part dans l’au-delà, et protège-nous du châtiment du Feu. »",
+          source: "Sourate Al-Baqarah (2:201)",
+          reflection: "Une invocation équilibrée qui unit la sérénité présente à l’espérance de la demeure éternelle.",
+        },
+        {
+          arabic: "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ",
+          translation: "« Et Il est avec vous où que vous soyez. »",
+          source: "Sourate Al-Hadid (57:4)",
+          reflection: "Un rappel constant de présence et d’accompagnement, dans la solitude comme dans l’action.",
+        },
+      ];
+
+      // -------------------------
+      // 2. ÉTAT & STOCKAGE LOCAL
+      // -------------------------
+      function getTodayKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function safeReadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {
+          // Ignore quota/storage errors silently
+        }
+      }
+
+      const defaultLocation = {
+        name: "Beni Messous, Alger",
+        lat: 36.7717,
+        lng: 3.0056,
+        method: "MWL",
+        asr: "standard",
+      };
+
+      const defaultTasbih = () => ({
+        date: getTodayKey(),
+        dhikrId: "subhanallah",
+        customDhikr: null,
+        target: 33,
+        count: 0,
+        soundEnabled: true,
+        todayTotal: 0,
+        history: [], // { time, label, count }
+      });
+
+      const defaultAdhkar = () => ({
+        date: getTodayKey(),
+        activeCategory: "matin",
+        counts: {},
+      });
+
+      let locationState = { ...defaultLocation, ...safeReadStorage(STORAGE_KEYS.LOCATION, {}) };
+      let tasbihState = safeReadStorage(STORAGE_KEYS.TASBIH, null);
+      if (!tasbihState || tasbihState.date !== getTodayKey()) {
+        const keepSound = tasbihState && typeof tasbihState.soundEnabled === "boolean" ? tasbihState.soundEnabled : true;
+        const keepTarget = tasbihState && typeof tasbihState.target === "number" ? tasbihState.target : 33;
+        tasbihState = { ...defaultTasbih(), soundEnabled: keepSound, target: keepTarget };
+        safeWriteStorage(STORAGE_KEYS.TASBIH, tasbihState);
+      }
+
+      let adhkarState = safeReadStorage(STORAGE_KEYS.ADHKAR, null);
+      if (!adhkarState || adhkarState.date !== getTodayKey()) {
+        adhkarState = defaultAdhkar();
+        safeWriteStorage(STORAGE_KEYS.ADHKAR, adhkarState);
+      }
+
+      let currentVerseIdx = Number(safeReadStorage(STORAGE_KEYS.VERSE_IDX, 0)) || 0;
+      if (currentVerseIdx < 0 || currentVerseIdx >= VERSES_AND_REMINDERS.length) {
+        currentVerseIdx = 0;
+      }
+
+      // -------------------------
+      // 3. THÈME & NAVIGATION
+      // -------------------------
+      function initTheme() {
+        const savedTheme = safeReadStorage(STORAGE_KEYS.THEME, null);
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+        document.documentElement.classList.toggle("dark", isDark);
+      }
+
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle("dark");
+        safeWriteStorage(STORAGE_KEYS.THEME, isDark ? "dark" : "light");
+      }
+
+      function setActiveNav(sectionKey) {
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          const active = btn.dataset.nav === sectionKey;
+          btn.className = active
+            ? "nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-800 dark:bg-emerald-600 text-amber-50 shadow transition whitespace-nowrap cursor-pointer"
+            : "nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-300 hover:bg-emerald-900/10 dark:hover:bg-emerald-500/10 transition whitespace-nowrap cursor-pointer";
+        });
+      }
+
+      function scrollToSection(sectionKey) {
+        setActiveNav(sectionKey);
+        const el = document.getElementById(`section-${sectionKey}`);
+        if (el) {
+          const headerOffset = 112;
+          const y = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+      }
+
+      // -------------------------
+      // 4. RETOUR SONORE DOUX (WEB AUDIO)
+      // -------------------------
+      let audioCtx = null;
+      function playGentleTone(freq = 528, duration = 0.09, gainPeak = 0.04) {
+        if (!tasbihState.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, audioCtx.currentTime + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration + 0.02);
+        } catch (_) {
+          // Ignore audio errors when blocked by browser policy
+        }
+      }
+
+      // -------------------------
+      // 5. CALCUL ASTRONOMIQUE DES PRIÈRES
+      // -------------------------
+      function degToRad(d) {
+        return (d * Math.PI) / 180;
+      }
+      function radToDeg(r) {
+        return (r * 180) / Math.PI;
+      }
+      function fixHour(a) {
+        a = a - 24 * Math.floor(a / 24);
+        return a < 0 ? a + 24 : a;
+      }
+
+      function getJulianDate(dateObj) {
+        let year = dateObj.getFullYear();
+        let month = dateObj.getMonth() + 1;
+        const day = dateObj.getDate();
+        if (month <= 2) {
+          year -= 1;
+          month += 12;
+        }
+        const A = Math.floor(year / 100);
+        const B = 2 - A + Math.floor(A / 4);
+        return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + B - 1524.5;
+      }
+
+      function getSunPosition(jd) {
+        const D = jd - 2451545.0;
+        const g = fixHour(357.529 + 0.98560028 * D);
+        const q = fixHour(280.459 + 0.98564736 * D);
+        const L = fixHour(q + 1.915 * Math.sin(degToRad(g)) + 0.020 * Math.sin(degToRad(2 * g)));
+        const e = 23.439 - 0.00000036 * D;
+        const RA = radToDeg(Math.atan2(Math.cos(degToRad(e)) * Math.sin(degToRad(L)), Math.cos(degToRad(L)))) / 15;
+        const eqt = q / 15 - fixHour(RA);
+        const decl = radToDeg(Math.asin(Math.sin(degToRad(e)) * Math.sin(degToRad(L))));
+        return { decl, eqt };
+      }
+
+      function computeHourAngle(lat, decl, angleDeg) {
+        const latRad = degToRad(lat);
+        const declRad = degToRad(decl);
+        const cosH =
+          (-Math.sin(degToRad(angleDeg)) - Math.sin(latRad) * Math.sin(declRad)) /
+          (Math.cos(latRad) * Math.cos(declRad));
+        if (cosH < -1 || cosH > 1) return null;
+        return radToDeg(Math.acos(cosH)) / 15;
+      }
+
+      function computeAsrHourAngle(lat, decl, factor) {
+        const latRad = degToRad(lat);
+        const declRad = degToRad(decl);
+        const cotArg = factor + Math.tan(Math.abs(latRad - declRad));
+        const altRad = Math.atan(1 / cotArg);
+        const cosH =
+          (Math.sin(altRad) - Math.sin(latRad) * Math.sin(declRad)) /
+          (Math.cos(latRad) * Math.cos(declRad));
+        if (cosH < -1 || cosH > 1) return 4;
+        return radToDeg(Math.acos(cosH)) / 15;
+      }
+
+      function hoursToDateOnDay(baseDate, hoursFloat) {
+        const totalMinutes = Math.round(hoursFloat * 60);
+        const h = Math.floor(totalMinutes / 60);
+        const m = totalMinutes % 60;
+        return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), h, m, 0, 0);
+      }
+
+      function calculatePrayersForDate(dateObj, loc) {
+        const tzOffsetHours = -dateObj.getTimezoneOffset() / 60;
+        const jd = getJulianDate(dateObj) - loc.lng / (15 * 24);
+        const { decl, eqt } = getSunPosition(jd);
+
+        const dhuhrFloat = fixHour(12 + tzOffsetHours - loc.lng / 15 - eqt);
+        const sunsetFloat = dhuhrFloat + computeHourAngle(loc.lat, decl, 0.833);
+
+        const methodCfg = CALCULATION_METHODS[loc.method] || CALCULATION_METHODS.MWL;
+        const fajrAngle = methodCfg.fajrAngle || 18;
+        const fajrDiff = computeHourAngle(loc.lat, decl, fajrAngle) || 1.5;
+        const fajrFloat = dhuhrFloat - fajrDiff;
+
+        const asrFactor = loc.asr === "hanafi" ? 2 : 1;
+        const asrDiff = computeAsrHourAngle(loc.lat, decl, asrFactor);
+        const asrFloat = dhuhrFloat + asrDiff;
+
+        const maghribFloat = sunsetFloat + 0.02; // Léger réglage crépusculaire (+1 min)
+
+        let ishaFloat;
+        if (methodCfg.ishaInterval) {
+          ishaFloat = maghribFloat + methodCfg.ishaInterval / 60;
+        } else {
+          const ishaAngle = methodCfg.ishaAngle || 17;
+          const ishaDiff = computeHourAngle(loc.lat, decl, ishaAngle) || 1.5;
+          ishaFloat = dhuhrFloat + ishaDiff;
+        }
+
+        const keys = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+        const floats = [fajrFloat, dhuhrFloat, asrFloat, maghribFloat, ishaFloat];
+
+        return keys.map((key, idx) => ({
+          key,
+          name: PRAYER_NAMES_FR[key],
+          date: hoursToDateOnDay(dateObj, floats[idx]),
+        }));
+      }
+
+      function formatTimeHM(dateObj) {
+        return dateObj.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function formatDurationHMS(diffMs) {
+        const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+      }
+
+      function updatePrayerUI() {
+        const now = new Date();
+        const todayPrayers = calculatePrayersForDate(now, locationState);
+        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const tomorrowPrayers = calculatePrayersForDate(tomorrow, locationState);
+
+        // Date grégorienne & hégirienne (si disponible via Intl)
+        const gregFormatted = now.toLocaleDateString("fr-FR", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+
+        let hijriPart = "";
+        try {
+          const hijriStr = new Intl.DateTimeFormat("fr-FR-u-ca-islamic", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }).format(now);
+          hijriPart = ` • ${hijriStr}`;
+        } catch (_) {
+          // Fallback silencieux si calendrier islamique non pris en charge
+        }
+
+        document.getElementById("header-subtitle").textContent =
+          `${locationState.name} • ${gregFormatted}${hijriPart}`;
+
+        document.getElementById("live-clock").textContent = now.toLocaleTimeString("fr-FR", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+
+        // Trouver la prochaine prière
+        let nextPrayer = todayPrayers.find((p) => p.date > now);
+        if (!nextPrayer) {
+          nextPrayer = {
+            ...tomorrowPrayers[0],
+            name: `${tomorrowPrayers[0].name} (demain)`,
+          };
+        }
+
+        const diffMs = nextPrayer.date.getTime() - now.getTime();
+        document.getElementById("next-prayer-name").textContent = nextPrayer.name;
+        document.getElementById("next-prayer-time-label").textContent =
+          `Appel prévu à ${formatTimeHM(nextPrayer.date)}`;
+        document.getElementById("prayer-countdown").textContent = formatDurationHMS(diffMs);
+
+        const methodLabel = (CALCULATION_METHODS[locationState.method] || CALCULATION_METHODS.MWL).label;
+        document.getElementById("location-summary").textContent =
+          `${locationState.name} (${Number(locationState.lat).toFixed(2)}°, ${Number(locationState.lng).toFixed(2)}°) • ${methodLabel}`;
+
+        // Rendu des 5 créneaux
+        const nextBaseKey = nextPrayer.key;
+        const gridEl = document.getElementById("prayer-times-grid");
+        gridEl.innerHTML = todayPrayers
+          .map((p) => {
+            const isNext = p.key === nextBaseKey && nextPrayer.date.getDate() === now.getDate();
+            const isPassed = p.date <= now && !isNext;
+            const cardClasses = isNext
+              ? "border-amber-400 bg-emerald-900 dark:bg-emerald-800 text-amber-50 shadow-goldGlow"
+              : isPassed
+                ? "border-stone-200/70 dark:border-emerald-900/40 bg-creamLight/60 dark:bg-darkCanvas/40 text-stone-500 dark:text-stone-400"
+                : "border-emerald-900/15 dark:border-emerald-500/20 bg-creamLight dark:bg-darkCanvas/80 text-stone-800 dark:text-stone-100";
+
+            return `
+              <div class="rounded-2xl border ${cardClasses} p-3 text-center transition">
+                <div class="text-xs font-semibold ${isNext ? "text-amber-300" : ""}">${p.name}</div>
+                <div class="font-display text-base font-bold mt-0.5 tabular-nums">${formatTimeHM(p.date)}</div>
+                <div class="text-[10px] mt-0.5 opacity-80">${isNext ? "Prochaine" : isPassed ? "Passée" : "À venir"}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderPresetCities() {
+        const container = document.getElementById("preset-cities");
+        container.innerHTML = PRESET_CITIES.map((city) => {
+          const selected = city.name === locationState.name;
+          return `
+            <button
+              type="button"
+              data-city="${city.name}"
+              class="preset-city-btn px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                selected
+                  ? "bg-emerald-800 dark:bg-emerald-600 text-amber-50 border-emerald-800 dark:border-emerald-600"
+                  : "bg-creamLight dark:bg-darkCanvas text-stone-700 dark:text-stone-300 border-stone-300 dark:border-emerald-700/40 hover:border-amber-500/60"
+              }"
+            >
+              ${city.name}
+            </button>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".preset-city-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const found = PRESET_CITIES.find((c) => c.name === btn.dataset.city);
+            if (!found) return;
+            locationState = { ...found };
+            safeWriteStorage(STORAGE_KEYS.LOCATION, locationState);
+            syncLocationForm();
+            renderPresetCities();
+            updatePrayerUI();
+            showLocationFeedback(`Lieu réglé sur ${found.name}.`);
+          });
+        });
+      }
+
+      function syncLocationForm() {
+        document.getElementById("city-input").value = locationState.name;
+        document.getElementById("lat-input").value = locationState.lat;
+        document.getElementById("lng-input").value = locationState.lng;
+        document.getElementById("method-select").value = locationState.method;
+        document.getElementById("asr-select").value = locationState.asr;
+      }
+
+      function showLocationFeedback(msg, isError = false) {
+        const el = document.getElementById("location-feedback");
+        el.textContent = msg;
+        el.className = `text-xs mt-3 min-h-[1rem] ${
+          isError ? "text-rose-600 dark:text-rose-400" : "text-emerald-700 dark:text-emerald-400"
+        }`;
+      }
+
+      // -------------------------
+      // 6. TASBIH NUMÉRIQUE INTERACTIF
+      // -------------------------
+      function getCurrentDhikrInfo() {
+        if (tasbihState.customDhikr) {
+          return {
+            id: "custom",
+            arabic: "ذِكْرٌ مُبَارَكٌ",
+            translit: tasbihState.customDhikr,
+            translation: "Invocation personnalisée",
+          };
+        }
+        return DHIKR_PRESETS.find((d) => d.id === tasbihState.dhikrId) || DHIKR_PRESETS[0];
+      }
+
+      function renderDhikrPresets() {
+        const container = document.getElementById("dhikr-presets");
+        const isCustom = Boolean(tasbihState.customDhikr);
+
+        container.innerHTML = DHIKR_PRESETS.map((d) => {
+          const active = !isCustom && d.id === tasbihState.dhikrId;
+          return `
+            <button
+              type="button"
+              data-dhikr-id="${d.id}"
+              class="dhikr-preset-btn text-left p-3 rounded-2xl border transition cursor-pointer ${
+                active
+                  ? "border-amber-500 bg-emerald-950 text-amber-50 dark:bg-emerald-900/70 shadow-sm"
+                  : "border-stone-200 dark:border-emerald-800/35 bg-creamLight dark:bg-darkCanvas/60 text-stone-800 dark:text-stone-200 hover:border-amber-500/50"
+              }"
+            >
+              <div class="font-semibold text-xs sm:text-sm ${active ? "text-amber-300" : ""}">${d.translit}</div>
+              <div class="text-[11px] opacity-80 mt-0.5 line-clamp-1">${d.translation}</div>
+            </button>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".dhikr-preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            tasbihState.customDhikr = null;
+            tasbihState.dhikrId = btn.dataset.dhikrId;
+            tasbihState.count = 0;
+            safeWriteStorage(STORAGE_KEYS.TASBIH, tasbihState);
+            renderTasbihUI();
+            playGentleTone(440, 0.07, 0.03);
+          });
+        });
+      }
+
+      function renderTargetButtons() {
+        document.querySelectorAll(".target-btn").forEach((btn) => {
+          const val = Number(btn.dataset.target);
+          const active = tasbihState.target === val;
+          btn.className = active
+            ? "target-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-800 dark:bg-emerald-600 text-amber-50 border border-emerald-800 dark:border-emerald-600 transition cursor-pointer"
+            : "target-btn px-4 py-2 rounded-xl text-xs font-semibold bg-creamLight dark:bg-darkCanvas text-stone-700 dark:text-stone-300 border border-stone-300 dark:border-emerald-700/40 hover:border-amber-500/60 transition cursor-pointer";
+        });
+      }
+
+      function renderTasbihHistory() {
+        const listEl = document.getElementById("tasbih-history-list");
+        document.getElementById("tasbih-total-today").textContent = `Total : ${tasbihState.todayTotal}`;
+
+        if (!tasbihState.history || tasbihState.history.length === 0) {
+          listEl.innerHTML = `<li class="text-stone-500 dark:text-stone-400 italic">Aucune évocation enregistrée aujourd’hui.</li>`;
+          return;
+        }
+
+        listEl.innerHTML = tasbihState.history
+          .slice()
+          .reverse()
+          .slice(0, 12)
+          .map(
+            (item) => `
+            <li class="flex items-center justify-between gap-2 py-1 px-2.5 rounded-xl bg-white/80 dark:bg-darkCard/80 border border-stone-200/60 dark:border-emerald-800/25">
+              <span class="truncate font-medium">${item.label}</span>
+              <span class="shrink-0 font-semibold text-emerald-800 dark:text-amber-300 tabular-nums">+${item.count} <span class="text-[10px] text-stone-400 font-normal">${item.time}</span></span>
+            </li>
+          `
+          )
+          .join("");
+      }
+
+      function renderTasbihUI() {
+        renderDhikrPresets();
+        renderTargetButtons();
+
+        const info = getCurrentDhikrInfo();
+        document.getElementById("active-dhikr-arabic").textContent = info.arabic;
+        document.getElementById("active-dhikr-translit").textContent = info.translit;
+        document.getElementById("active-dhikr-translation").textContent = info.translation;
+
+        document.getElementById("tasbih-count").textContent = tasbihState.count;
+        document.getElementById("sound-status-label").textContent = tasbihState.soundEnabled ? "Activé" : "Désactivé";
+
+        const target = tasbihState.target;
+        const barEl = document.getElementById("tasbih-progress-bar");
+        const progTextEl = document.getElementById("tasbih-progress-text");
+        const cycleEl = document.getElementById("tasbih-cycle-label");
+        const badgeEl = document.getElementById("tasbih-target-badge");
+
+        if (target > 0) {
+          badgeEl.textContent = `Objectif : ${target}`;
+          const cycle = Math.floor(tasbihState.count / target) + 1;
+          const inCycle = tasbihState.count % target;
+          const pct = tasbihState.count > 0 && inCycle === 0 ? 100 : Math.round((inCycle / target) * 100);
+          cycleEl.textContent = `Série : ${cycle}`;
+          progTextEl.textContent = `${inCycle} / ${target}`;
+          barEl.style.width = `${pct}%`;
+        } else {
+          badgeEl.textContent = "Objectif : Infini (∞)";
+          cycleEl.textContent = "Mode libre";
+          progTextEl.textContent = `${tasbihState.count} comptés`;
+          barEl.style.width = "100%";
+        }
+
+        renderTasbihHistory();
+      }
+
+      function recordHistoryStep(label, delta = 1) {
+        const nowStr = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+        const last = tasbihState.history[tasbihState.history.length - 1];
+        if (last && last.label === label && last.time === nowStr) {
+          last.count += delta;
+        } else {
+          tasbihState.history.push({ time: nowStr, label, count: delta });
+        }
+      }
+
+      function incrementTasbih() {
+        tasbihState.count += 1;
+        tasbihState.todayTotal += 1;
+        const info = getCurrentDhikrInfo();
+        recordHistoryStep(info.translit, 1);
+
+        const feedbackEl = document.getElementById("tasbih-feedback");
+        if (tasbihState.target > 0 && tasbihState.count % tasbihState.target === 0) {
+          feedbackEl.textContent = `Série de ${tasbihState.target} complétée — Ma sha Allah !`;
+          playGentleTone(659.25, 0.18, 0.05);
+        } else {
+          feedbackEl.textContent = "Qu’Allah accepte votre dhikr";
+          playGentleTone(528, 0.08, 0.035);
+        }
+
+        safeWriteStorage(STORAGE_KEYS.TASBIH, tasbihState);
+        renderTasbihUI();
+      }
+
+      // -------------------------
+      // 7. INVOCATIONS (ADHKAR)
+      // -------------------------
+      function renderAdhkarTabs() {
+        const tabsEl = document.getElementById("adhkar-tabs");
+        tabsEl.innerHTML = ADHKAR_CATEGORIES.map((cat) => {
+          const active = adhkarState.activeCategory === cat.id;
+          return `
+            <button
+              type="button"
+              data-adhkar-cat="${cat.id}"
+              class="adhkar-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer ${
+                active
+                  ? "bg-emerald-800 dark:bg-emerald-600 text-amber-50 shadow"
+                  : "bg-creamLight dark:bg-darkCanvas text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-emerald-800/40 hover:border-amber-500/60"
+              }"
+            >
+              ${cat.label}
+            </button>
+          `;
+        }).join("");
+
+        tabsEl.querySelectorAll(".adhkar-cat-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            adhkarState.activeCategory = btn.dataset.adhkarCat;
+            safeWriteStorage(STORAGE_KEYS.ADHKAR, adhkarState);
+            renderAdhkarTabs();
+            renderAdhkarList();
+          });
+        });
+      }
+
+      function renderAdhkarList() {
+        const listEl = document.getElementById("adhkar-list");
+        const items = ADHKAR_DATA.filter((item) => item.category === adhkarState.activeCategory);
+
+        listEl.innerHTML = items
+          .map((item) => {
+            const count = Number(adhkarState.counts[item.id] || 0);
+            const completed = count >= item.recommendedCount;
+            return `
+              <article class="rounded-2xl border ${
+                completed
+                  ? "border-emerald-600/50 dark:border-emerald-400/40 bg-emerald-50/40 dark:bg-emerald-950/35"
+                  : "border-stone-200/80 dark:border-emerald-800/35 bg-creamLight dark:bg-darkCanvas/65"
+              } p-5 flex flex-col justify-between gap-4 transition">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-display text-sm font-bold text-emerald-950 dark:text-amber-100">
+                      ${item.title}
+                    </h3>
+                    <span class="shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                      completed
+                        ? "bg-emerald-700 text-amber-50"
+                        : "bg-amber-500/15 text-amber-800 dark:text-amber-300"
+                    }">
+                      Recommandé : ${item.recommendedCount}x
+                    </span>
+                  </div>
+
+                  <p class="arabic-text text-xl sm:text-2xl text-emerald-950 dark:text-amber-200 font-bold">
+                    ${item.arabic}
+                  </p>
+
+                  <p class="text-xs italic text-emerald-900/85 dark:text-emerald-200/85 leading-relaxed">
+                    ${item.translit}
+                  </p>
+
+                  <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+                    ${item.translation}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-stone-200/70 dark:border-emerald-800/30 flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium text-stone-600 dark:text-stone-400 tabular-nums">
+                    Récité : <strong class="text-emerald-900 dark:text-amber-300">${count}</strong> / ${item.recommendedCount}
+                  </span>
+
+                  <div class="flex items-center gap-2">
+                    ${
+                      count > 0
+                        ? `<button type="button" data-reset-one="${item.id}" class="adhkar-reset-one px-2.5 py-1.5 rounded-xl text-xs text-stone-600 dark:text-stone-400 hover:text-rose-600 dark:hover:text-rose-400 transition cursor-pointer">
+                             Remettre à 0
+                           </button>`
+                        : ""
+                    }
+                    <button
+                      type="button"
+                      data-inc-adhkar="${item.id}"
+                      class="adhkar-inc-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold ${
+                        completed
+                          ? "bg-emerald-700/90 text-amber-100"
+                          : "bg-emerald-800 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-amber-50"
+                      } shadow-sm transition cursor-pointer"
+                    >
+                      ${completed ? "Accompli ✓ (+1)" : "Compter (+1)"}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll(".adhkar-inc-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.incAdhkar;
+            adhkarState.counts[id] = Number(adhkarState.counts[id] || 0) + 1;
+            safeWriteStorage(STORAGE_KEYS.ADHKAR, adhkarState);
+            renderAdhkarList();
+            playGentleTone(528, 0.08, 0.03);
+          });
+        });
+
+        listEl.querySelectorAll(".adhkar-reset-one").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.resetOne;
+            adhkarState.counts[id] = 0;
+            safeWriteStorage(STORAGE_KEYS.ADHKAR, adhkarState);
+            renderAdhkarList();
+          });
+        });
+      }
+
+      // -------------------------
+      // 8. VERSETS & RAPPELS APAISANTS
+      // -------------------------
+      function renderVerseUI() {
+        const v = VERSES_AND_REMINDERS[currentVerseIdx];
+        document.getElementById("verse-counter").textContent =
+          `Rappel ${currentVerseIdx + 1} / ${VERSES_AND_REMINDERS.length}`;
+        document.getElementById("verse-arabic").textContent = v.arabic;
+        document.getElementById("verse-translation").textContent = v.translation;
+        document.getElementById("verse-source").textContent = `— ${v.source}`;
+        document.getElementById("verse-reflection").textContent = v.reflection;
+        document.getElementById("copy-verse-label").textContent = "Copier le rappel";
+      }
+
+      function copyCurrentVerse() {
+        const v = VERSES_AND_REMINDERS[currentVerseIdx];
+        const fullText = `${v.arabic}\n${v.translation}\n— ${v.source}\n${v.reflection}`;
+
+        const onCopied = () => {
+          document.getElementById("copy-verse-label").textContent = "Copié ✓";
+          setTimeout(() => {
+            document.getElementById("copy-verse-label").textContent = "Copier le rappel";
+          }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(onCopied).catch(() => fallbackCopy(fullText, onCopied));
+        } else {
+          fallbackCopy(fullText, onCopied);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          callback();
+        } catch (_) {
+          // Ignore if clipboard unavailable
+        }
+      }
+
+      // -------------------------
+      // 9. ÉVÉNEMENTS & INITIALISATION
+      // -------------------------
+      function bindEvents() {
+        document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          btn.addEventListener("click", () => scrollToSection(btn.dataset.nav));
+        });
+
+        // Formulaire localisation prières
+        document.getElementById("location-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("city-input").value.trim();
+          const lat = parseFloat(document.getElementById("lat-input").value);
+          const lng = parseFloat(document.getElementById("lng-input").value);
+          const method = document.getElementById("method-select").value;
+          const asr = document.getElementById("asr-select").value;
+
+          if (!name || Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+            showLocationFeedback("Veuillez saisir un nom de ville et des coordonnées valides.", true);
+            return;
+          }
+
+          locationState = { name, lat, lng, method, asr };
+          safeWriteStorage(STORAGE_KEYS.LOCATION, locationState);
+          renderPresetCities();
+          updatePrayerUI();
+          showLocationFeedback("Horaires mis à jour et enregistrés.");
+        });
+
+        document.getElementById("geolocate-btn").addEventListener("click", () => {
+          if (!navigator.geolocation) {
+            showLocationFeedback("La géolocalisation n’est pas disponible sur cet appareil.", true);
+            return;
+          }
+          showLocationFeedback("Recherche de votre position...");
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              const lat = Number(pos.coords.latitude.toFixed(4));
+              const lng = Number(pos.coords.longitude.toFixed(4));
+              locationState = {
+                ...locationState,
+                name: "Position actuelle",
+                lat,
+                lng,
+              };
+              safeWriteStorage(STORAGE_KEYS.LOCATION, locationState);
+              syncLocationForm();
+              renderPresetCities();
+              updatePrayerUI();
+              showLocationFeedback(`Position détectée (${lat}°, ${lng}°).`);
+            },
+            () => {
+              showLocationFeedback("Accès à la position refusé ou indisponible.", true);
+            }
+          );
+        });
+
+        // Tasbih
+        document.getElementById("tasbih-increment-btn").addEventListener("click", incrementTasbih);
+
+        document.getElementById("sound-toggle-btn").addEventListener("click", () => {
+          tasbihState.soundEnabled = !tasbihState.soundEnabled;
+          safeWriteStorage(STORAGE_KEYS.TASBIH, tasbihState);
+          renderTasbihUI();
+          if (tasbihState.soundEnabled) playGentleTone(528, 0.08, 0.03);
+        });
+
+        document.getElementById("reset-tasbih-btn").addEventListener("click", () => {
+          tasbihState.count = 0;
+          safeWriteStorage(STORAGE_KEYS.TASBIH, tasbihState);
+          document.getElementById("tasbih-feedback").textContent = "Compteur remis à zéro";
+          renderTasbihUI();
+        });
+
+        document.getElementById("apply-custom-dhikr-btn").addEventListener("click", () => {
+          const val = document.getElementById("custom-dhikr-input").value.trim();
+          if (!val) return;
+          tasbihState.customDhikr = val;
+          tasbihState.count = 0;
+          safeWriteStorage(STORAGE_KEYS.TASBIH, tasbihState);
+          document.getElementById("custom-dhikr-input").value = "";
+          renderTasbihUI();
+        });
+
+        document.querySelectorAll(".target-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            tasbihState.target = Number(btn.dataset.target);
+            safeWriteStorage(STORAGE_KEYS.TASBIH, tasbihState);
+            renderTasbihUI();
+          });
+        });
+
+        // Adhkar
+        document.getElementById("reset-adhkar-btn").addEventListener("click", () => {
+          adhkarState.counts = {};
+          safeWriteStorage(STORAGE_KEYS.ADHKAR, adhkarState);
+          renderAdhkarList();
+        });
+
+        // Versets & rappels
+        document.getElementById("next-verse-btn").addEventListener("click", () => {
+          currentVerseIdx = (currentVerseIdx + 1) % VERSES_AND_REMINDERS.length;
+          safeWriteStorage(STORAGE_KEYS.VERSE_IDX, currentVerseIdx);
+          renderVerseUI();
+        });
+
+        document.getElementById("copy-verse-btn").addEventListener("click", copyCurrentVerse);
+      }
+
+      function init() {
+        initTheme();
+        setActiveNav("prayer");
+        syncLocationForm();
+        renderPresetCities();
+        updatePrayerUI();
+        renderTasbihUI();
+        renderAdhkarTabs();
+        renderAdhkarList();
+        renderVerseUI();
+        bindEvents();
+
+        // Mise à jour en temps réel du compte à rebours et de l'horloge
+        setInterval(updatePrayerUI, 1000);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
